@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض الصور</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button id="openGalleryBtn">افتح المعرض</button>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="gallery">
+            <button id="closeGalleryBtn" class="close-btn">X</button>
+
+            <div class="main-image-controls">
+                <button id="prevBtn" class="nav-btn">السابق</button>
+                <div class="image-container">
+                    <img id="mainImage" src="(vía ℓυηα мι αηgєℓ ♡).jpeg" alt="صورة رئيسية">
+                    <div id="loadingSpinner" class="loading-spinner"></div>
+                </div>
+                <button id="nextBtn" class="nav-btn">التالي</button>
+            </div>
+            
+            <p id="imageTitle" class="image-title"></p>
+            
+            <div id="imageCounter" class="image-counter"></div>
+            <div id="dotIndicators" class="dot-indicators"></div>
+
+            <div class="filter-controls">
+                <button data-filter="none">عادي</button>
+                <button data-filter="grayscale">أبيض وأسود</button>
+                <button data-filter="sepia">تظليل</button>
+                <button data-filter="contrast">تباين عالي</button>
+                <button data-filter="blur">ضبابي</button>
+            </div>
+
+            <div class="thumbnails">
+                <img src="(vía ℓυηα мι αηgєℓ ♡).jpeg" data-title="مشهد من الغابة" alt="صورة مصغرة 1">
+                <img src="all the beauty things___.jpeg" data-title="تأثيرات ضوئية" alt="صورة مصغرة 2">
+                <img src="Midsummer.jpeg" data-title="منتصف الصيف" alt="صورة مصغرة 3">
+                <img src="One dream I have for when I’m old is to own a….jpeg" data-title="حلم قديم" alt="صورة مصغرة 4">
+            </div>
+
+            <div class="slideshow-controls">
+                <button id="playBtn" class="slideshow-btn">تشغيل</button>
+                <button id="pauseBtn" class="slideshow-btn" style="display: none;">إيقاف مؤقت</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="main.js"></script>
+</body>
+</html>

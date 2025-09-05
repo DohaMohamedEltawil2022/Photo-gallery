@@ -1,0 +1,365 @@
+/* تنسيقات الجسم والخلفية */
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+    margin: 0;
+}
+
+/* تنسيقات زر فتح المعرض */
+#openGalleryBtn {
+    padding: 8px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+#openGalleryBtn:hover {
+    background-color: #0056b3;
+}
+
+/* تنسيقات النافذة المنبثقة (Modal) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* زر إغلاق النافذة */
+.close-btn {
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    z-index: 10;
+}
+
+/* تنسيقات حاوية المعرض */
+.gallery {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background-color: #fff;
+    border-radius: 6px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    position: relative;
+    max-width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* تنسيقات حاوية الصورة الرئيسية */
+.main-image-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.image-container {
+    position: relative;
+    width: 35vw;
+    max-width: 380px;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-image-controls img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    transition: opacity 0.5s ease-in-out, filter 0.5s ease;
+}
+
+/* مؤشر التحميل */
+.loading-spinner {
+    display: none;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #3498db;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* فئات الفلاتر */
+.main-image-controls img.fade-out {
+    opacity: 0;
+}
+.main-image-controls img.grayscale {
+    filter: grayscale(100%);
+}
+.main-image-controls img.sepia {
+    filter: sepia(100%);
+}
+.main-image-controls img.contrast {
+    filter: contrast(150%);
+}
+.main-image-controls img.blur {
+    filter: blur(3px);
+}
+
+/* تنسيقات أزرار التنقل */
+.nav-btn {
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    background-color: #666;
+    color: white;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.nav-btn:hover {
+    background-color: #888;
+}
+
+/* تنسيقات عنوان الصورة */
+.image-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* تنسيقات عداد الصور النصي */
+.image-counter {
+    font-size: 14px;
+    color: #999;
+    margin-bottom: 10px;
+}
+
+/* تنسيقات حاوية نقاط المؤشر */
+.dot-indicators {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+/* تنسيقات النقطة الواحدة */
+.dot {
+    width: 10px;
+    height: 10px;
+    background-color: #ccc;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* تنسيقات النقطة النشطة */
+.dot.active {
+    background-color: #007bff;
+    transform: scale(1.2);
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.6);
+}
+
+.dot:hover {
+    transform: scale(1.3);
+    background-color: #0056b3;
+}
+
+/* تنسيقات حاوية أزرار الفلاتر */
+.filter-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.filter-controls button {
+    padding: 8px 12px;
+    font-size: 12px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    background-color: #f7f7f7;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.filter-controls button:hover {
+    background-color: #e0e0e0;
+    transform: translateY(-2px);
+}
+.filter-controls button.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+/* تنسيقات حاوية الصور المصغرة */
+.thumbnails {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.thumbnails img {
+    transition: transform 0.2s ease-in-out, border 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+    width: 8vw;
+    max-width: 90px;
+    height: 8vw;
+    max-height: 90px;
+    object-fit: cover;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    cursor: pointer;
+    filter: grayscale(100%);
+}
+
+.thumbnails img:hover {
+    border: 1px solid #00bfff;
+    transform: scale(1.1);
+    filter: grayscale(0%);
+    box-shadow: 0 0 10px rgba(0, 191, 255, 0.7);
+}
+
+.thumbnails img.active {
+    border: 1px solid #00bfff;
+    box-shadow: 0 0 10px rgba(0, 191, 255, 0.7);
+    filter: grayscale(0%);
+    transform: scale(1.1);
+}
+
+/* تنسيقات زرار التشغيل التلقائي */
+.slideshow-controls {
+    margin-top: 8px;
+    display: flex;
+    gap: 6px;
+}
+
+.slideshow-btn {
+    padding: 6px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    background-color: #28a745;
+    color: white;
+    border-radius: 3px;
+    transition: background-color 0.3s ease;
+}
+
+.slideshow-btn:hover {
+    background-color: #218838;
+}
+
+/* ------------------------------------------- */
+/* استعلامات الوسائط (Media Queries) للتصميم المتجاوب */
+/* ------------------------------------------- */
+
+/* للأجهزة اللوحية (الوضع الرأسي) والشاشات الأصغر من 992 بكسل */
+@media (max-width: 992px) {
+    .image-container {
+        height: 200px;
+        width: 50vw;
+    }
+    
+    .thumbnails img {
+        width: 10vw;
+        max-width: 80px;
+        height: 10vw;
+        max-height: 80px;
+    }
+}
+
+/* للهواتف المحمولة (الوضع الأفقي) والشاشات الأصغر من 768 بكسل */
+@media (max-width: 768px) {
+    .image-container {
+        height: 180px;
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .thumbnails {
+        justify-content: center;
+        gap: 6px;
+    }
+    
+    .thumbnails img {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .close-btn {
+        font-size: 18px;
+        top: 5px;
+        right: 8px;
+    }
+
+    .filter-controls {
+        flex-wrap: wrap;
+    }
+    .filter-controls button {
+        flex-grow: 1;
+        font-size: 11px;
+    }
+}
+
+/* للهواتف المحمولة (الوضع الرأسي) والشاشات الأصغر من 576 بكسل */
+@media (max-width: 576px) {
+    .main-image-controls {
+        flex-direction: column;
+        gap: 6px;
+    }
+    
+    .image-container {
+        height: 150px;
+        width: 100%;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .image-title {
+        font-size: 12px;
+    }
+
+    .thumbnails img {
+        width: 50px;
+        height: 50px;
+    }
+}
